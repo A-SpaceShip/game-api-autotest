@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "required": ["code", "msg", "data"],
+  "properties": {
+    "code": {"type": "integer"},
+    "msg": {"type": "string"},
+    "data": {
+      "type": "object",
+      "required": ["token", "player"],
+      "properties": {
+        "token": {"type": "string", "minLength": 32},
+        "player": {
+          "type": "object",
+          "required": ["playerId", "username", "nickname", "level", "exp", "gold"],
+          "properties": {
+            "playerId": {"type": "integer"},
+            "username": {"type": "string"},
+            "nickname": {"type": "string"},
+            "level": {"type": "integer", "minimum": 1},
+            "exp": {"type": "integer", "minimum": 0},
+            "gold": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    }
+  }
+}

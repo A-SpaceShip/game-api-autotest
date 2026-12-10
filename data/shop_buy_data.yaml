@@ -1,0 +1,35 @@
+- case_name: 购买数量为 0
+  item_id: 1001
+  count: 0
+  expected_status: 400
+  expected_code: 2001
+
+- case_name: 购买数量为负数
+  item_id: 1001
+  count: -2
+  expected_status: 400
+  expected_code: 2001
+
+- case_name: 购买数量不是整数
+  item_id: 1001
+  count: "abc"
+  expected_status: 400
+  expected_code: 2001
+
+- case_name: 商品不存在
+  item_id: 9999
+  count: 1
+  expected_status: 404
+  expected_code: 2002
+
+- case_name: 商品库存为 0
+  item_id: 1004
+  count: 1
+  expected_status: 409
+  expected_code: 2003
+
+- case_name: 购买数量是小数
+  item_id: 1001
+  count: 1.5
+  expected_status: 400
+  expected_code: 2001

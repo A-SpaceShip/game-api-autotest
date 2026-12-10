@@ -1,0 +1,10 @@
+# 接口自动化全局配置
+base_url: http://127.0.0.1:8787
+timeout: 10
+
+# true：pytest 启动时自动拉起 mock 服务；false：需要自己先启动 mock_server/app.py
+auto_start_mock: true
+mock_port: 8787
+
+# 被测服务使用的 SQLite 数据库，用于接口 + 数据库双重校验
+db_path: mock_server/data/game.db

@@ -1,0 +1,30 @@
+- case_name: 正确账号密码
+  username: tester
+  password: "123456"
+  expected_status: 200
+  expected_code: 0
+
+- case_name: 密码错误
+  username: tester
+  password: wrong-password
+  expected_status: 401
+  expected_code: 1001
+  expected_msg: 用户名或密码错误
+
+- case_name: 用户不存在
+  username: nobody
+  password: "123456"
+  expected_status: 401
+  expected_code: 1001
+
+- case_name: 用户名为空
+  username: ""
+  password: "123456"
+  expected_status: 400
+  expected_code: 1000
+
+- case_name: 密码为空
+  username: tester
+  password: ""
+  expected_status: 400
+  expected_code: 1000
